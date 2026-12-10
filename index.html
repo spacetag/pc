@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Computer Remote</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.png">
+<style>
+:root { --bg: #f4f6fb; --card: #fff; --ink: #1a1d26; --dim: #555b6b; --line: #dfe3ec; --blue: #1c58d6; --warn-bg: #fff6df; --warn: #6b4b00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #11131a; --card: #1b1e28; --ink: #f1f3f9; --dim: #a8afc0; --line: #2d3240; --blue: #3b76f0; --warn-bg: #33290f; --warn: #f3d58a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+img { width: 72px; height: 72px; display: block; margin-bottom: 18px; }
+h1 { font-size: 36px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+.lead { color: var(--dim); margin: 0 0 28px; }
+.btn { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; font-size: 21px; padding: 15px 30px; border-radius: 10px; }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 24px; margin: 32px 0; }
+ol { padding-left: 1.3em; } li { margin: 14px 0; } li::marker { font-weight: 700; color: var(--blue); }
+small { display: block; color: var(--dim); font-size: 16px; }
+.warn { background: var(--warn-bg); color: var(--warn); border-radius: 14px; padding: 16px 22px; font-size: 17px; }
+#elsewhere { display: none; } .elsewhere #elsewhere { display: block; } .elsewhere #here { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1>Let someone help with this computer</h1>
+  <p class="lead">Computer Remote lets a person you trust see this screen and use its mouse and keyboard from their Mac.</p>
+  <div id="here"><a class="btn" href="ComputerRemoteSetup.exe" download>Download</a></div>
+  <p id="elsewhere"><b>This is for Windows.</b> Open this page on the Windows computer you want to add.</p>
+
+  <div class="card">
+    <ol>
+      <li><b>Click Download, then open the file.</b>
+        <small>If the browser isn’t sure about it, choose Keep.</small></li>
+      <li><b>If a blue box says “Windows protected your PC,”</b> click <b>More info</b>, then <b>Run anyway</b>.
+        <small>It appears because this is a homemade app that Microsoft doesn’t know. Only continue if the person helping you made it.</small></li>
+      <li><b>Click Set Up,</b> and <b>Yes</b> when Windows asks for permission.</li>
+      <li><b>The person helping scans the code</b> that appears, with their phone.</li>
+      <li><b>Click Allow</b> when the number on this screen matches the one on their Mac.</li>
+    </ol>
+  </div>
+
+  <p class="warn"><b>Did a stranger send you here?</b> If someone you don’t know called, emailed or messaged you about a problem with your computer or bank account, it’s a scam. Close this page and hang up.</p>
+</main>
+<script>if (!/Windows NT/.test(navigator.userAgent)) document.body.className = 'elsewhere';</script>
+</body>
+</html>
