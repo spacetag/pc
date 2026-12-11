@@ -2,34 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Computer Remote</title>
+<title>JosiahRemoteHelp</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="icon.png">
 <style>
-:root { --bg: #eef2fa; --card: #fff; --ink: #1a1d26; --blue: #1c58d6; }
-@media (prefers-color-scheme: dark) { :root { --bg: #11131a; --card: #1b1e28; --ink: #f1f3f9; --blue: #4a83f5; } }
+:root { --bg: #eef2fa; --card: #fff; --ink: #1a1d26; --dim: #596072; --blue: #1c58d6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #11131a; --card: #1b1e28; --ink: #f1f3f9; --dim: #a5acbd; --blue: #4a83f5; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 700 23px/1.3 "Segoe UI", system-ui, -apple-system, sans-serif; text-align: center; }
-main { max-width: 960px; margin: 0 auto; padding: 28px 16px 48px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; text-align: center; }
+main { max-width: 720px; margin: 0 auto; padding: 22px 16px 40px; }
 svg { display: block; width: 100%; height: auto; }
-.hero { max-width: 330px; margin: 0 auto; }
-h1 { font-size: clamp(28px, 7vw, 34px); line-height: 1.15; margin: 6px 0 20px; }
-.btn { display: inline-flex; gap: 14px; align-items: center; background: #1c58d6; color: #fff; text-decoration: none; font-size: 28px; padding: 16px 40px; border-radius: 14px; }
-.btn svg { width: 30px; }
-.btn:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
-.steps { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 40px; }
-.win { flex: 0 1 430px; min-width: 0; overflow: visible; box-shadow: 0 8px 28px #0005; }
-.next { width: 46px; flex: none; }
-@media (max-width: 640px) { .steps { flex-direction: column; } .win { flex: none; max-width: 430px; } .next { transform: rotate(90deg); } }
+.hero { max-width: 220px; margin: 0 auto; }
+h1 { font-size: clamp(27px, 7vw, 32px); line-height: 1.15; margin: 6px 0 16px; }
+a { display: inline-flex; gap: 10px; align-items: center; background: #1c58d6; color: #fff; text-decoration: none; font-weight: 600; font-size: 20px; padding: 12px 26px; border-radius: 12px; }
+a svg { width: 20px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+figure { margin: 22px 0 0; background: var(--card); border-radius: 18px; padding: 18px; }
+figcaption { color: var(--dim); margin-top: 12px; }
 /* drawing styles */
 .o { fill: var(--card); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; } .n { fill: none; }
 .f { fill: var(--ink); } .bl { fill: #1c58d6; }
 .c { fill: #fff; stroke: #1a1d26; stroke-width: 3; stroke-linejoin: round; }
-/* drawn like Windows' own pop-up */
-.win text { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #fff; } .win .t { font-size: 25px; font-weight: 300; } .win .b { font-size: 15px; font-weight: 600; fill: #111; text-anchor: middle; }
-.ring { fill: none; stroke: #ffd54a; stroke-width: 5; }
+figure text { font: 400 16px "Segoe UI", system-ui, sans-serif; fill: #1a1d26; } figure .wh { fill: #fff; } figure .b { font-size: 15px; font-weight: 600; text-anchor: middle; }
+.ring { fill: none; stroke: #f5b800; stroke-width: 4; } .dot { fill: #f5b800; } figure .num { font-size: 18px; font-weight: 700; text-anchor: middle; }
 </style>
 </head>
 <body>
@@ -44,29 +41,38 @@ h1 { font-size: clamp(28px, 7vw, 34px); line-height: 1.15; margin: 6px 0 20px; }
     <rect class="o" x="212" y="18" width="106" height="74" rx="7"/><path class="o" d="M265 92v16M242 110h46"/>
     <rect class="bl" x="220" y="26" width="90" height="58" rx="2"/><use href="#cur" x="256" y="38"/>
   </svg>
-  <h1>Let someone help you</h1>
-  <a class="btn" href="ComputerRemoteSetup.exe" download><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M15 3v16M8 13l7 7 7-7M3 27h24"/></svg>Download</a>
-
-  <div class="steps">
-    <svg class="win" viewBox="0 0 532 440" role="img" aria-label="Windows protected your PC: click More info">
-      <rect width="532" height="440" fill="#005a9e"/><rect x="487" width="45" height="32" fill="#fff"/><path d="M505 11l10 10M515 11l-10 10" stroke="#222" stroke-width="1.300"/>
-      <text class="t" x="24" y="50">Windows protected your PC</text>
-      <text x="24" y="86">Microsoft Defender SmartScreen prevented an unrecognized</text><text x="24" y="107">app from starting. Running this app might put your PC at risk.</text>
-      <text x="24" y="143" text-decoration="underline">More info</text>
-      <rect x="400" y="384" width="108" height="34" fill="#fff"/><text class="b" x="454" y="407">Don’t run</text>
-      <rect class="ring" x="13" y="122" width="88" height="33" rx="8"/><use href="#cur" transform="translate(92 149) scale(1.5)"/>
+  <h1>Let Josiah help you</h1>
+  <a href="JosiahRemoteHelp.exe" download><svg viewBox="0 0 30 30" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M15 3v16M8 13l7 7 7-7M3 27h24"/></svg>Download, then open</a>
+  <figure>
+    <svg viewBox="0 0 640 426" role="img" aria-label="1: in the browser's downloads list, click Open file. 2: in the Windows box, click More info. 3: click Run anyway.">
+      <!-- the browser -->
+      <rect x="1" y="1" width="638" height="374" rx="12" fill="#fff" stroke="#c9d0de" stroke-width="2"/>
+      <path d="M1 54V13A12 12 0 0 1 13 1h614a12 12 0 0 1 12 12v41z" fill="#e6ebf5"/>
+      <path d="M22 28l8-8M22 28l8 8M22 28h16" fill="none" stroke="#77809a" stroke-width="2.500" stroke-linecap="round"/>
+      <rect x="56" y="11" width="480" height="33" rx="16.500" fill="#fff"/><text x="76" y="33" style="fill:#596072">spacetag.github.io/pc</text>
+      <circle cx="574" cy="28" r="17" fill="#cfdcf8"/><path d="M574 19v12M568 26l6 6 6-6M566 36h16" fill="none" stroke="#1c58d6" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M612 20v.1M612 28v.1M612 36v.1" stroke="#77809a" stroke-width="4" stroke-linecap="round"/>
+      <!-- its downloads list -->
+      <g><rect x="318" y="62" width="308" height="126" rx="10" fill="#fff" stroke="#c9d0de" stroke-width="2"/>
+      <text x="336" y="91" style="font-weight:600">Downloads</text>
+      <path d="M344 116h18l10 10v34h-28z" fill="#fff" stroke="#596072" stroke-width="2.500" stroke-linejoin="round"/><rect class="bl" x="350" y="134" width="16" height="11" rx="2"/><path class="bl" d="M356 145h4v4h-4zM353 148h10v2h-10z"/>
+      <text x="386" y="134">JosiahRemoteHelp.exe</text><text x="386" y="158" id="open" style="fill:#1c58d6;font-weight:600" text-decoration="underline">Open file</text>
+      <rect class="ring" x="378" y="140" width="86" height="26" rx="7"/><circle class="dot" cx="490" cy="153" r="15"/><text class="num" x="490" y="159.5">1</text></g>
+      <!-- Windows' own box -->
+      <g transform="translate(26 196)"><rect width="364" height="226" rx="4" fill="#2569ba"/><path d="M342 14l9 9M351 14l-9 9" stroke="#fff" stroke-width="1.500"/>
+      <text class="wh" x="20" y="38" style="font-size:22px;font-weight:300">Windows protected your PC</text>
+      <path d="M21 62h270M21 78h190" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/>
+      <text class="wh" x="20" y="112" text-decoration="underline">More info</text><rect class="ring" x="11" y="93" width="90" height="28" rx="7"/><circle class="dot" cx="126" cy="107" r="15"/><text class="num" x="126" y="113.5">2</text>
+      <rect x="122" y="172" width="112" height="36" fill="#fff"/><text class="b" x="178" y="195">Run anyway</text><rect class="ring" x="115" y="165" width="126" height="50" rx="7"/><circle class="dot" cx="92" cy="190" r="15"/><text class="num" x="92" y="196.5">3</text>
+      <rect x="250" y="172" width="98" height="36" fill="#fff" opacity=".85"/><text class="b" x="299" y="195">Don’t run</text></g>
     </svg>
-    <svg class="next" viewBox="0 0 46 46" aria-hidden="true"><path class="n" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M6 23h33M25 9l14 14-14 14"/></svg>
-    <svg class="win" viewBox="0 0 532 440" role="img" aria-label="Then click Run anyway">
-      <rect width="532" height="440" fill="#005a9e"/><rect x="487" width="45" height="32" fill="#fff"/><path d="M505 11l10 10M515 11l-10 10" stroke="#222" stroke-width="1.300"/>
-      <text class="t" x="24" y="50">Windows protected your PC</text>
-      <text x="24" y="86">Microsoft Defender SmartScreen prevented an unrecognized</text><text x="24" y="107">app from starting. Running this app might put your PC at risk.</text>
-      <text x="24" y="143">App:</text><text x="102" y="143">ComputerRemoteSetup.exe</text><text x="24" y="166">Publisher:</text><text x="102" y="166">Unknown publisher</text>
-      <rect x="276" y="384" width="112" height="34" fill="#fff"/><text class="b" x="332" y="407">Run anyway</text>
-      <rect x="400" y="384" width="108" height="34" fill="#fff"/><text class="b" x="454" y="407">Don’t run</text>
-      <rect class="ring" x="268" y="376" width="128" height="50" rx="8"/><use href="#cur" transform="translate(352 411) scale(1.5)"/>
-    </svg>
-  </div>
+    <figcaption>Windows asks this about apps it doesn’t know yet.</figcaption>
+  </figure>
 </main>
+<script>
+// the picture matches Edge; other browsers say something else under the file's name, and a click on it opens it
+var t = /Firefox\//.test(navigator.userAgent) ? 'Completed' : /Edg\//.test(navigator.userAgent) || !/Windows NT/.test(navigator.userAgent) ? '' : 'Done';
+if (t) { var o = document.getElementById('open'); o.textContent = t; o.removeAttribute('text-decoration'); o.style.cssText = 'fill:#596072'; var r = o.nextElementSibling; r.setAttribute('x', 332); r.setAttribute('y', 106); r.setAttribute('width', 284); r.setAttribute('height', 64); var d = document.querySelector('.dot'), n = document.querySelector('.num'); d.setAttribute('cx', 606); d.setAttribute('cy', 104); n.setAttribute('x', 606); n.setAttribute('y', 110.5); }
+</script>
 </body>
 </html>
